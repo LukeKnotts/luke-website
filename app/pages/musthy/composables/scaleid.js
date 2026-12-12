@@ -66,6 +66,27 @@ export default function scaleID() {
 
 
     // -------------------------------------------------------------------
+    //  SCALE FUNCTIONS
+    // -------------------------------------------------------------------
+
+    // TODO
+    valid_scale = (id, edo, include_transpositions=true, include_modes=true, include_nonprimes=true) => {
+        return;
+    }
+
+    // TODO
+    // Get Forte Prime Form
+
+    // TODO
+    // Get Rahn Prime Form
+
+    // TODO
+    // Get Representative from modal family
+
+    // TODO
+    // Transpose so first element = 0
+
+    // -------------------------------------------------------------------
     //  LEXICOGRAPHICAL (lex) ID SYSTEM
     // -------------------------------------------------------------------
 
@@ -85,11 +106,6 @@ export default function scaleID() {
         }
 
         return true;
-    }
-
-    // TODO
-    const valid_lex_scale = (id, edo) => {
-        return;
     }
 
     // TODO
@@ -122,12 +138,6 @@ export default function scaleID() {
         }
 
         return true;
-    }
-
-    // TODO
-    const valid_cl_scale = (id) => {
-        // TODO
-        return false;
     }
 
     // take a scale as input and generate its ID number.
@@ -210,16 +220,17 @@ export default function scaleID() {
         valid_edo,
         count_scales_in_edo,
 
+        valid_scale,
+
         valid_lex_id,
-        valid_lex_scale,
         lex_id,
         lex_unrank,
 
         valid_cl_id,
-        valid_cl_scale,
         cl_id,
         cl_unrank,
 
+        valid_bin_id,
         bin,
         bin_unrank,
     }
