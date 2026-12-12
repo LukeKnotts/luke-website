@@ -4,6 +4,7 @@ const props = defineProps(["edo", "include_transpositions"]);
 const model = defineModel();
 
 import scaleID from "~/pages/musthy/composables/scaleid.js";
+const sid = scaleID();
 </script>
 
 <template>
@@ -14,22 +15,22 @@ import scaleID from "~/pages/musthy/composables/scaleid.js";
       {{
         (
           include_transpositions
-            ? scaleID().count_scales(props.edo, true) == 1
-            : scaleID().count_scales(props.edo) == 1
+            ? sid.count_scales_in_edo(props.edo, true) == 1
+            : sid.count_scales_in_edo(props.edo) == 1
         )
           ? "is"
           : "are"
       }}
       {{
         include_transpositions
-          ? scaleID().count_scales(props.edo, true).toLocaleString()
-          : scaleID().count_scales(props.edo).toLocaleString()
+          ? sid.count_scales_in_edo(props.edo, true).toLocaleString()
+          : sid.count_scales_in_edo(props.edo).toLocaleString()
       }}
       {{
         (
           include_transpositions
-            ? scaleID().count_scales(props.edo, true) == 1
-            : scaleID().count_scales(props.edo) == 1
+            ? sid.count_scales_in_edo(props.edo, true) == 1
+            : sid.count_scales_in_edo(props.edo) == 1
         )
           ? "scale"
           : "scales"

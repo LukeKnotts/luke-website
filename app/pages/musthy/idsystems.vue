@@ -13,9 +13,9 @@
         the system is below.
       </p>
       <IdExample
-        :getscalefunction="
+        :scale_unranking_function="
           (id, edo) => {
-            return scaleID().scale_from_bin(scaleID().bin(id, edo), edo);
+            return sid.bin_unrank(sid.bin(id, edo), edo);
           }
         "
         :show_binary="true"
@@ -30,8 +30,21 @@
         only makes sense if you recognize that 16 and 32 are the fourth and
         fifth powers of two.
       </p>
-      <h2>Lexicographic Scale IDs</h2>
-      <p>Hello.</p>
+      <h2><span class="strikethrough">Lexicographic Scale IDs</span></h2>
+      <p>
+        Another method of giving musical scales IDs is by using
+        <i>lexicographical order</i>. Lexicographial order is basically an
+        "alphabetical" ordering where the alphabet is the chromatic scale.
+      </p>
+      <IdExample
+        :scale_unranking_function="
+          (id, edo) => {
+            return sid.bin_unrank(sid.bin(id, edo), edo);
+          }
+        "
+        :show_binary="true"
+        ><span class="strikethrough">Lexicographical</span> Scale IDs</IdExample
+      >
     </Layout>
   </div>
 </template>
@@ -42,4 +55,5 @@ import IdExample from "~/pages/musthy/components/IdExample.vue";
 import PcSet from "~/pages/musthy/components/PcSet.vue";
 
 import scaleID from "~/pages/musthy/composables/scaleid";
+const sid = ref(scaleID());
 </script>

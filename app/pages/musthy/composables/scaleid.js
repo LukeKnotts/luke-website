@@ -36,11 +36,11 @@ export default function scaleID() {
     // error messages if edo is somereason not positive int (including zero).
     const valid_edo = (edo) => {
         if (edo < 0) {
-            console.error("'Edo Error' with ("+edo+"): is less than zero.")
+            console.error("'Edo Error' with ("+edo+"): edo is less than zero.")
             return false;
         }
         if (!Number.isInteger(edo)) {
-            console.error("'Edo Error' with ("+edo+"): is not an integer.")
+            console.error("'Edo Error' with ("+edo+"): edo is not an integer.")
             return false;
         }
         return true;
@@ -48,7 +48,7 @@ export default function scaleID() {
 
     // Count number of musical scales in edo
     // (Counts the empty set by default)
-    const count_scales = (edo, transpositions=false) => {
+    const count_scales_in_edo = (edo, transpositions=false) => {
         if (!valid_edo(edo)) {
             return "[Error; invalid edo.]"
         }
@@ -66,21 +66,21 @@ export default function scaleID() {
 
 
     // -------------------------------------------------------------------
-    //  "CARD, LEX" ID SYSTEM
+    //  LEXICOGRAPHICAL (lex) ID SYSTEM
     // -------------------------------------------------------------------
 
     // TODO
-    const valid_id = (id, edo) => {
+    const valid_lex_id = (id, edo) => {
         if (!Number.isInteger(id)) {
-            console.error(id, "is an invalid id; not an integer.")
+            console.error(id, "is an invalid LEX id; not an integer.")
             return false;
         }
         if (id < 0) {
-            console.error(id, "is not a valid id; can't be less than zero.")
+            console.error(id, "is an invalid LEX id; can't be less than zero.")
             return false;
         }
-        if (id > count_scales(edo)) {
-          console.error(id, "id is greater than number of possible scales in", edo+"edo.");
+        if (id > count_scales_in_edo(edo)) {
+          console.error(id, "an invalid LEX id;", id, "is greater than number of possible scales in", edo+"edo.");
           return false;
         }
 
@@ -88,13 +88,50 @@ export default function scaleID() {
     }
 
     // TODO
-    const valid_scale = (id) => {
+    const valid_lex_scale = (id, edo) => {
+        return;
+    }
+
+    // TODO
+    const lex_id = (id, edo) => {
+        return;
+    }
+
+    // TODO
+    const lex_unrank = (id, edo) => {
+        return;
+    }
+
+    // -------------------------------------------------------------------
+    //  "CARD, LEX" (CL) ID SYSTEM
+    // -------------------------------------------------------------------
+
+    // TODO
+    const valid_cl_id = (id, edo) => {
+        if (!Number.isInteger(id)) {
+            console.error(id, "is an invalid CL id; not an integer.")
+            return false;
+        }
+        if (id < 0) {
+            console.error(id, "is not a valid CL id; can't be less than zero.")
+            return false;
+        }
+        if (id > count_scales_in_edo(edo)) {
+          console.error(id, "is an invalid CL id;", id, "is greater than number of possible scales in", edo+"edo.");
+          return false;
+        }
+
+        return true;
+    }
+
+    // TODO
+    const valid_cl_scale = (id) => {
         // TODO
         return false;
     }
 
     // take a scale as input and generate its ID number.
-    const id = (scale, edo) => {
+    const cl_id = (scale, edo) => {
         // scale must be sorted, cannot have repeats, cannot have element greater than edo
         // TODO: make separate function to ensure scale is correct format; this maybe useful other places
 
@@ -104,7 +141,7 @@ export default function scaleID() {
     }
 
     // take id as input and generate the scale.
-    const scale = (id, edo) => {
+    const cl_unrank = (id, edo) => {
         // TODO: valid_id(id, edo) function
        
         // console.log("The inputted id is", id, "edo is", edo, "tri of", edo+"edo:", tri(edo));
@@ -119,7 +156,7 @@ export default function scaleID() {
 
 
     // -------------------------------------------------------------------
-    //  BINARY ID SYSTEM
+    //  BINARY (bin) ID SYSTEM
     // -------------------------------------------------------------------
 
     // binary ID's are special; negative values here are actually the complementary scales of their positive versions.
@@ -129,7 +166,7 @@ export default function scaleID() {
             console.error(id, "Is not a valid binary id; must be integer.");
             return false;
         }
-        if (Math.abs(id) >= count_scales(edo)) {
+        if (Math.abs(id) >= count_scales_in_edo(edo)) {
             console.error(id, "Is not a valid binary id; absolute value can't be greater than number of scales.");
             return false;
         }
@@ -147,7 +184,7 @@ export default function scaleID() {
     }
 
 
-    const scale_from_bin = (num, edo) => {
+    const bin_unrank = (num, edo) => {
         let num_string = String(num);
         let scale_notes = range(0, edo);
         let output = [];
@@ -171,14 +208,19 @@ export default function scaleID() {
         comb,
         range,
         valid_edo,
-        count_scales,
+        count_scales_in_edo,
 
-        valid_id,
-        valid_scale,
-        id,
-        scale,
+        valid_lex_id,
+        valid_lex_scale,
+        lex_id,
+        lex_unrank,
+
+        valid_cl_id,
+        valid_cl_scale,
+        cl_id,
+        cl_unrank,
 
         bin,
-        scale_from_bin,
+        bin_unrank,
     }
 }

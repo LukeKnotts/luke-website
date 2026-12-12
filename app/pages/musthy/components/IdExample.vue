@@ -33,9 +33,9 @@
           <template v-for="id in display_range">
             <tr
               :class="
-                !get_scale(id).includes(0) &&
+                !unrank_scale_id(id).includes(0) &&
                 highlight_transpositions &&
-                get_scale(id).length > 0
+                urank_scale_id(id).length > 0
                   ? 'rowhighlight'
                   : null
               "
@@ -44,11 +44,11 @@
                 <div class="cell-data">{{ id }}</div>
               </td>
               <td class="binary" v-if="show_binary">
-                <div class="cell-data">{{ scaleID().bin(id, edo) }}</div>
+                <div class="cell-data">{{ sid.bin(id, edo) }}</div>
               </td>
               <td>
                 <div class="cell-data">
-                  {{ String(get_scale(id).join(", ")) }}
+                  {{ String(unrank_scale_id(id).join(", ")) }}
                 </div>
               </td>
             </tr>
@@ -75,15 +75,16 @@
 import EdoSelect from "~/pages/musthy/components/EdoSelect.vue";
 import DisplayRange from "~/pages/musthy/components/DisplayRange.vue";
 import scaleID from "~/pages/musthy/composables/scaleid.js";
+const sid = scaleID();
 
-const props = defineProps(["getscalefunction", "show_binary"]);
+const props = defineProps(["scale_unranking_function", "show_binary"]);
 
 const show_binary = ref(props.show_binary);
 
 const edo = ref(12);
 
-const get_scale = (id) => {
-  return props.getscalefunction(id, edo.value);
+const unrank_scale_id = (id) => {
+  return props.scale_unranking_function(id, edo.value);
 };
 
 const highlight_transpositions = ref(false);
