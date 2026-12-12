@@ -16,7 +16,7 @@
             return scaleID().scale_from_bin(scaleID().bin(id, edo), edo);
           }
         "
-        :showbinary="true"
+        :show_binary="true"
         >Binary Scale IDs</IdExample
       >
       <p>

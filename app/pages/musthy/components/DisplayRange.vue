@@ -43,7 +43,7 @@ const edo = ref(props.edo);
 
 const unwatch_edo = watch(
   () => props.edo,
-  (oldValue, newValue) => {
+  (newValue, oldValue) => {
     edo.value = props.edo;
   },
 );
@@ -53,7 +53,7 @@ const emit = defineEmits(["update_display_range"]);
 // When using scale_count, remember to subtract -1 for size comparisons with index if zero-indexed. This "counts zero".
 const scale_count = computed(() => {
   // "true" to count transpositions (as is standard in binary numbering)
-  return scaleID().count_scales(edo.value, edo.include_transpositions);
+  return scaleID().count_scales(edo.value, props.include_transpositions);
 });
 
 const display_range = computed(() => {
@@ -112,7 +112,7 @@ const unwatch_range = ref(() => {});
 onMounted(() => {
   update_range();
   unwatch_range.value = watch(edo, async (newValue, oldValue) => {
-    console.log(display_range.value);
+    // console.log(display_range.value);
     display_range_index.value = 0;
     update_range();
   });

@@ -9,10 +9,10 @@
         @update_edo="
           (n, highlight) => {
             edo = n;
-            // make sure to reset range_index too!
-            range_index = 0;
             // make sure to apply highlight when data changes so it isn't ignored
             highlight_transpositions = highlight;
+            // Set display_range to zero until DisplayRange.vue updates the value properly
+            display_range = 0;
           }
         "
         @update_highlight="
@@ -76,9 +76,9 @@ import EdoSelect from "~/pages/musthy/components/EdoSelect.vue";
 import DisplayRange from "~/pages/musthy/components/DisplayRange.vue";
 import scaleID from "~/pages/musthy/composables/scaleid.js";
 
-const props = defineProps(["getscalefunction", "showbinary"]);
+const props = defineProps(["getscalefunction", "show_binary"]);
 
-const show_binary = ref(props.showbinary);
+const show_binary = ref(props.show_binary);
 
 const edo = ref(12);
 
