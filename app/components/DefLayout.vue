@@ -13,7 +13,7 @@ onMounted(() => {
   });
 });
 
-const bg_color = ref("rgb(0,0,0)");
+const bg_color = ref("rgb(219, 218, 206)");
 </script>
 
 <style scoped>
@@ -26,7 +26,7 @@ const bg_color = ref("rgb(0,0,0)");
   font-size: 18px;
   line-height: 1.5em;
   text-align: justify;
-  color: green;
+  color: black;
 }
 
 @media all and (max-width: 500px) {
