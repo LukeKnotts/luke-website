@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="layout-wrapper">
     <Header :array="[{ link: '/musthy', name: 'Music Theory' }]" />
     <div class="flex-display">
       <div class="page-content">
@@ -16,8 +16,13 @@
 <script setup>
 import Header from "/components/Header.vue";
 
-useHead({
-  meta: [{ name: "format-detection", content: "telephone=no" }],
+onMounted(() => {
+  useHead({
+    meta: [{ name: "format-detection", content: "telephone=no" }],
+    bodyAttrs: {
+      style: `margin: 0px;`,
+    },
+  });
 });
 </script>
 
@@ -67,16 +72,18 @@ useHead({
 
 :slotted(:deep(table)) {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   border: 1px solid black;
 
   table-layout: fixed;
 }
 :slotted(:deep(thead)) {
+  margin: 0px;
   background-color: #e2e2e2;
 }
 :slotted(:deep(td)) {
-  border: 1px solid grey;
+  box-shadow: inset 0 0 0 0.5px grey;
   padding: 5px;
   background-color: none;
 }
@@ -128,5 +135,8 @@ useHead({
 :slotted(:deep(.highlight)) {
   color: green;
   font-weight: bold;
+}
+:slotted(:deep(.strikethrough)) {
+  text-decoration: line-through;
 }
 </style>

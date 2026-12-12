@@ -34,7 +34,11 @@
 <script setup>
 import scaleID from "~/pages/musthy/composables/scaleid.js";
 
-const props = defineProps(["edo"]);
+const props = defineProps({
+  edo: Number,
+  include_transpositions: { type: Boolean, default: true },
+  display_amount: { type: Number, default: 100 },
+});
 const edo = ref(props.edo);
 
 const unwatch_edo = watch(
@@ -49,7 +53,7 @@ const emit = defineEmits(["update_display_range"]);
 // When using scale_count, remember to subtract -1 for size comparisons with index if zero-indexed. This "counts zero".
 const scale_count = computed(() => {
   // "true" to count transpositions (as is standard in binary numbering)
-  return scaleID().count_scales(edo.value, true);
+  return scaleID().count_scales(edo.value, edo.include_transpositions);
 });
 
 const display_range = computed(() => {
@@ -69,7 +73,7 @@ const display_range = computed(() => {
   }
 });
 
-const display_amount = ref(100);
+const display_amount = ref(props.display_amount);
 // initialize display range
 const display_range_index = ref(0);
 const left_arrow = computed(() => {

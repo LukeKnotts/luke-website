@@ -13,8 +13,12 @@ import Layout from "~/pages/musthy/components/Layout.vue";
       </p>
       <hr />
       <ul>
-        <li><a href="/musthy/scalelist">Scale Calculator</a></li>
-        <li><a href="/musthy/idsystems">ID's for Musical Scales</a></li>
+        <li>
+          <a href="/musthy/idsystems">ID's for Musical Scales</a>
+        </li>
+        <li class="strikethrough">
+          <a href="/musthy/scalelist">Scale Calculator</a>
+        </li>
       </ul>
     </Layout>
   </div>

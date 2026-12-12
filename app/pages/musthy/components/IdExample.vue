@@ -1,7 +1,8 @@
 <template>
   <div class="idexample-flexcontainer">
     <div class="idexample-content">
-      <h1>Binary Scale IDs</h1>
+      <!-- Flexible Heading content via <slot> -->
+      <h1><slot></slot></h1>
       <EdoSelect
         v-model="edo"
         :include_transpositions="true"
@@ -59,6 +60,7 @@
       </div>
       <DisplayRange
         :edo="edo"
+        :include_transpositions="true"
         @update_display_range="
           (range) => {
             display_range = range;
@@ -99,15 +101,18 @@ const display_range = ref([]);
   border: 1px solid black;
   border-radius: 5px;
   padding: 20px 20px 20px 20px;
+  background-color: rgb(197, 221, 221);
 
-  width: 60%;
-  max-width: 600px;
+  resize: both;
+  overflow: auto;
+
+  width: calc(min(60%, 600px));
 
   display: flex;
   flex-direction: column;
   justify-content: safe center;
 
-  max-height: 550px;
+  height: 400px;
   overflow-y: scroll;
 }
 @media only screen and (max-width: 500px) {
@@ -119,5 +124,13 @@ const display_range = ref([]);
 
 h1 {
   margin: 0px;
+}
+
+table {
+  background-color: white;
+}
+thead {
+  position: sticky;
+  top: 0;
 }
 </style>

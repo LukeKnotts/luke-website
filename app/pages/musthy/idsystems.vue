@@ -17,7 +17,8 @@
           }
         "
         :showbinary="true"
-      />
+        >Binary Scale IDs</IdExample
+      >
       <p>
         A binary system is cool because it can be calculated quickly by
         computers. It is also cool because it sorts all scales with lower notes

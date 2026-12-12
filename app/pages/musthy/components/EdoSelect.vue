@@ -65,6 +65,7 @@ import scaleID from "~/pages/musthy/composables/scaleid.js";
   display: block;
   border: 1px solid black;
   margin: 5px 0px 5px 0px;
+  background-color: white;
 
   padding: 10px;
 }
