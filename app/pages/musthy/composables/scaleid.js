@@ -70,7 +70,7 @@ export default function scaleID() {
     // -------------------------------------------------------------------
 
     // TODO
-    valid_scale = (id, edo, include_transpositions=true, include_modes=true, include_nonprimes=true) => {
+    const valid_scale = (id, edo, include_transpositions=true, include_modes=true, include_nonprimes=true) => {
         return;
     }
 
