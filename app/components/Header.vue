@@ -43,6 +43,9 @@ const can_scroll = ref(false);
 
   /* TEXT STYLE */
   font-family: georgia, serif;
+
+  /* Put main Header on top of everything */
+  z-index: 1000;
 }
 
 a:link,
