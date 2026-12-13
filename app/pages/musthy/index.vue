@@ -16,6 +16,7 @@ import Layout from "~/pages/musthy/components/Layout.vue";
         <li>
           <a href="/musthy/idsystems">ID's for Musical Scales</a>
         </li>
+        <li><a href="/musthy/chordnames">Chord Names</a></li>
         <li class="strikethrough">
           <a href="/musthy/scalelist">Scale Calculator</a>
         </li>

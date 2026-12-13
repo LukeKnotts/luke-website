@@ -75,6 +75,18 @@ export default function scaleID() {
     }
 
     // TODO
+    const list_scales = (edo=12, include_transpositions=true) => {
+        let output = [];
+        // add all one note scales
+
+        // create branches by adding all possible two notes to each one note
+
+        // remove one notes from branch list; loop through until branch list empty
+
+        // return output
+    }
+
+    // TODO
     // Get Forte Prime Form
 
     // TODO
